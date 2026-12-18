@@ -68,6 +68,7 @@ export default function App() {
   const [showPinModal, setShowPinModal] = useState(false);
   const [pinInput, setPinInput] = useState('');
   const [showAdminMenu, setShowAdminMenu] = useState(false);
+  const [titleTapCount, setTitleTapCount] = useState(0);
 
   // Admin Match State & LocalStorage
   const [showAdminModal, setShowAdminModal] = useState(false);
@@ -117,6 +118,14 @@ export default function App() {
       console.error(e);
     }
   }, [adminMatches]);
+
+  // Check secret URL param or hash on load
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('admin') === '1' || window.location.hash === '#admin') {
+      setShowPinModal(true);
+    }
+  }, []);
 
   // Fetch ESPN Public API for real live scores with strict validation and no mock fallback
   const fetchScores = async () => {
@@ -235,6 +244,17 @@ export default function App() {
     }
   };
 
+  const handleTitleTap = () => {
+    setTitleTapCount(prev => {
+      const next = prev + 1;
+      if (next >= 5) {
+        setShowPinModal(true);
+        return 0;
+      }
+      return next;
+    });
+  };
+
   const handleAdminClick = () => {
     if (isAdmin) {
       setShowAdminMenu(true);
@@ -245,19 +265,14 @@ export default function App() {
 
   const handlePinSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (pinInput === '1234') {
+    if (pinInput === '9966') {
       setIsAdmin(true);
       sessionStorage.setItem('kicknight_is_admin', 'true');
       setShowPinModal(false);
       setPinInput('');
-      triggerToast('Admin Mode သို့ အောင်မြင်စွာ ဝင်ရောက်ပါပြီ ✓');
-      setEditingMatch(null);
-      setFormHome('');
-      setFormAway('');
-      setFormPrediction('');
-      setShowAdminModal(true);
+      triggerToast('Admin Mode activated ✓');
     } else {
-      triggerToast('PIN နံပါတ် မှားယွင်းနေပါသည်။ (PIN: 1234)');
+      triggerToast('PIN နံပါတ် မှားယွင်းနေပါသည်။ (PIN: 9966)');
       setPinInput('');
     }
   };
@@ -266,7 +281,8 @@ export default function App() {
     setIsAdmin(false);
     sessionStorage.removeItem('kicknight_is_admin');
     setShowAdminMenu(false);
-    triggerToast('Admin Mode မှ ထွက်လိုက်ပါပြီ');
+    setShowAdminModal(false);
+    triggerToast('Admin Mode logged out successfully.');
   };
 
   const handleOpenEdit = (match: AdminMatch) => {
@@ -360,7 +376,11 @@ export default function App() {
 
         {/* Sticky Header */}
         <header className="sticky top-0 z-40 bg-[#060d1f]/90 backdrop-blur-md border-b border-[#a6c7ff26] px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
+          <div 
+            onClick={handleTitleTap}
+            className="flex items-center gap-2.5 cursor-pointer select-none"
+            title="KICK NIGHT (Tap 5 times for secret admin)"
+          >
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-[#86d9ff] flex items-center justify-center shadow-lg shadow-blue-500/20">
               <Trophy className="w-5 h-5 text-[#060d1f]" />
             </div>
@@ -374,17 +394,15 @@ export default function App() {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-3">
-            <button 
-              onClick={handleAdminClick}
-              className={`border px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition shadow ${
-                isAdmin 
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' 
-                  : 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border-amber-500/40'
-              }`}
-            >
-              <PlusCircle className={`w-3.5 h-3.5 ${isAdmin ? 'text-emerald-400' : 'text-amber-400'}`} />
-              <span>{isAdmin ? 'Admin Mode (Active)' : '+ Admin'}</span>
-            </button>
+            {isAdmin && (
+              <button 
+                onClick={handleAdminClick}
+                className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition shadow"
+              >
+                <PlusCircle className="w-3.5 h-3.5 text-emerald-400" />
+                <span>+ Admin</span>
+              </button>
+            )}
             <a href="#scores" className="text-xs text-[#acbdd9] hover:text-[#86d9ff] transition">Live Scores</a>
             <a href="#promo" className="text-xs text-[#acbdd9] hover:text-[#86d9ff] transition">Promo Code</a>
             <a href="#apk" className="text-xs text-[#acbdd9] hover:text-[#86d9ff] transition">APK ဒေါင်းလုပ်</a>
@@ -401,18 +419,16 @@ export default function App() {
 
           {/* Mobile menu button */}
           <div className="flex items-center gap-2 md:hidden">
-            <button 
-              onClick={handleAdminClick}
-              className={`border px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 ${
-                isAdmin 
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' 
-                  : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-              }`}
-              title="+ Admin"
-            >
-              <PlusCircle className={`w-4 h-4 ${isAdmin ? 'text-emerald-400' : 'text-amber-400'}`} />
-              <span>+ Admin</span>
-            </button>
+            {isAdmin && (
+              <button 
+                onClick={handleAdminClick}
+                className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"
+                title="+ Admin"
+              >
+                <PlusCircle className="w-4 h-4 text-emerald-400" />
+                <span>+ Admin</span>
+              </button>
+            )}
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="text-[#acbdd9] hover:text-white p-1.5"
@@ -425,15 +441,15 @@ export default function App() {
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
           <div className="md:hidden bg-[#0a162e] border-b border-[#a6c7ff26] px-4 py-4 flex flex-col gap-3 z-30">
-            <button 
-              onClick={() => { handleAdminClick(); setMobileMenuOpen(false); }}
-              className={`font-bold py-2 rounded-xl text-center shadow-lg flex items-center justify-center gap-2 text-sm ${
-                isAdmin ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-[#060d1f]'
-              }`}
-            >
-              <PlusCircle className="w-4 h-4" />
-              <span>{isAdmin ? 'Admin Panel (Active)' : '+ Admin (PIN: 1234)'}</span>
-            </button>
+            {isAdmin && (
+              <button 
+                onClick={() => { handleAdminClick(); setMobileMenuOpen(false); }}
+                className="bg-emerald-600 text-white font-bold py-2 rounded-xl text-center shadow-lg flex items-center justify-center gap-2 text-sm"
+              >
+                <PlusCircle className="w-4 h-4" />
+                <span>+ Admin Panel</span>
+              </button>
+            )}
             <a href="#scores" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium py-1.5 border-b border-[#a6c7ff10] text-[#acbdd9] hover:text-[#86d9ff]">Live Scores</a>
             <a href="#promo" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium py-1.5 border-b border-[#a6c7ff10] text-[#acbdd9] hover:text-[#86d9ff]">Promo Code (CNC92)</a>
             <a href="#apk" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium py-1.5 border-b border-[#a6c7ff10] text-[#acbdd9] hover:text-[#86d9ff]">VPN မလိုတဲ့ 1xBet Apk</a>
@@ -503,15 +519,13 @@ export default function App() {
               {todayMatches.length === 0 ? (
                 <div className="text-center py-10 bg-[#0a162e]/40 rounded-xl border border-[#a6c7ff10] space-y-3">
                   <p className="text-xs text-[#acbdd9]">ရွေးချယ်ထားသော ရက်စွဲ ({selectedDate}) အတွက် ပွဲစဉ်များ မရှိသေးပါ။</p>
-                  {isAdmin ? (
+                  {isAdmin && (
                     <button
                       onClick={() => { setEditingMatch(null); setFormHome(''); setFormAway(''); setFormPrediction(''); setShowAdminModal(true); }}
                       className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-[#060d1f] font-bold rounded-lg text-xs transition shadow"
                     >
                       + ပွဲထည့်ရန်
                     </button>
-                  ) : (
-                    <p className="text-[11px] text-amber-300">ပွဲစဥ်များ ထည့်သွင်းရန် အပေါ်ဘားမှ <strong>+ Admin</strong> ကို နှိပ်ပြီး PIN (1234) ဖြင့် ဝင်ပါ။</p>
                   )}
                 </div>
               ) : (
@@ -1098,7 +1112,7 @@ export default function App() {
                 href="https://www.youtube.com/@kicknight999" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="bg-[#ff0000] hover:bg-[#e00000] text-white p-3.5 rounded-xl font-bold flex items-center justify-center gap-2 text-sm shadow transition"
+                className="bg-[#ff0000] hover:bg-[#e00000] text-white p-3.5 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg text-sm transition"
               >
                 <Youtube className="w-4 h-4" />
                 <span>YouTube</span>
@@ -1137,13 +1151,13 @@ export default function App() {
               </button>
             </div>
 
-            <p className="text-xs text-[#acbdd9]">Admin Mode ဝင်ရောက်ရန် PIN နံပါတ် (1234) ထည့်ပါ။</p>
+            <p className="text-xs text-[#acbdd9]">Admin Mode ဝင်ရောက်ရန် PIN နံပါတ် (9966) ထည့်ပါ။</p>
 
             <form onSubmit={handlePinSubmit} className="space-y-3">
               <input 
                 type="password" 
                 maxLength={6}
-                placeholder="PIN (1234)" 
+                placeholder="PIN (9966)" 
                 value={pinInput}
                 onChange={e => setPinInput(e.target.value)}
                 className="w-full bg-[#121f38] border border-[#a6c7ff30] rounded-xl px-4 py-2.5 text-center text-lg font-mono text-white outline-none focus:border-[#86d9ff]"
@@ -1198,9 +1212,9 @@ export default function App() {
               </button>
               <button
                 onClick={handleAdminLogout}
-                className="w-full py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 text-xs font-bold transition"
+                className="w-full py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 text-xs font-bold transition flex items-center justify-center gap-2"
               >
-                Admin Mode မှ ထွက်မည် (Logout)
+                <span>Logout (Admin မှထွက်မည်)</span>
               </button>
             </div>
           </div>
