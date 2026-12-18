@@ -31,7 +31,10 @@ jobs:
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
           npx cap init KickNight7 com.kicknight7.app --web-dir dist
-          npx cap add android
+          npx cap add android npm install @capacitor/assets --legacy-peer-deps
+mkdir -p assets
+cp icon-192.png assets/icon-only.png
+npx capacitor-assets generate --android --iconBackgroundColor '#0f172a' --splashBackgroundColor '#0f172a'
           npx cap sync android
 
       - name: Build APK
