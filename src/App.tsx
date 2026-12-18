@@ -56,6 +56,7 @@ interface AdminMatch {
 const OFFICIAL_LINK = "https://reffpa.com/L?tag=d_1563989m_97c_&site=1563989&ad=97";
 const WEBSITE_LINK = "https://kicknight.netlify.app/";
 const PROMO_CODE = "CNC92";
+const APK_URL = "https://github.com/hsatnaing43-code/KickNight7/releases/download/v1.0.3/app-debug.apk";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('All Live');
@@ -766,21 +767,30 @@ export default function App() {
               <div className="space-y-1">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#86d9ff] uppercase tracking-wider">
                   <Smartphone className="w-4 h-4" />
-                  <span>Official Application</span>
+                  <span>Official Application (v1.0.3)</span>
                 </div>
                 <h2 className="text-xl font-black text-white">VPN မလိုတဲ့ 1xBet Apk Download Link</h2>
               </div>
-              <span className="bg-emerald-500/20 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">
-                100% Secure & Fast
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="bg-amber-500/20 text-amber-300 text-xs font-bold px-2.5 py-1 rounded-full border border-amber-500/30">
+                  v1.0.3
+                </span>
+                <span className="bg-emerald-500/20 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">
+                  Secure & Fast
+                </span>
+              </div>
             </div>
 
             <p className="text-xs md:text-sm text-[#acbdd9] leading-relaxed">
-              မြန်မာနိုင်ငံတွင် VPN အသုံးပြုစရာမလိုဘဲ တိုက်ရိုက်ချိတ်ဆက်၍ Live ပွဲများကြည့်ရှုရန်နှင့် လောင်းကစားရန် တရားဝင် 1xBet APK ကို အောက်ပါခလုတ်မှတစ်ဆင့် ဒေါင်းလုပ်ဆွဲပါ။
+              မြန်မာနိုင်ငံတွင် VPN အသုံးပြုစရာမလိုဘဲ တိုက်ရိုက်ချိတ်ဆက်၍ Live ပွဲများကြည့်ရှုရန်နှင့် လောင်းကစားရန် တရားဝင် 1xBet APK (v1.0.3) ကို အောက်ပါခလုတ်မှတစ်ဆင့် ဒေါင်းလုပ်ဆွဲပါ။
             </p>
 
+            <div className="text-xs text-[#ffd578] bg-[#121f38] px-3 py-2 rounded-lg border border-amber-500/20">
+              <span className="font-bold">Update Note:</span> VIP picks, contact info & UI update
+            </div>
+
             <a 
-              href={OFFICIAL_LINK} 
+              href={APK_URL} 
               target="_blank" 
               rel="noopener noreferrer"
               className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white p-4 rounded-xl flex items-center justify-between shadow-xl transition group"
@@ -790,8 +800,8 @@ export default function App() {
                   <Download className="w-6 h-6 text-[#86d9ff] animate-bounce" />
                 </div>
                 <div>
-                  <div className="text-xs text-[#86d9ff] font-semibold">Official Affiliate Download</div>
-                  <div className="text-base md:text-lg font-black">1xBet Apk ဒေါင်းလုဒ်ဆွဲရန် နှိပ်ပါ</div>
+                  <div className="text-xs text-[#86d9ff] font-semibold">GitHub Release v1.0.3</div>
+                  <div className="text-base md:text-lg font-black">1xBet Apk (v1.0.3) ဒေါင်းလုဒ်ဆွဲရန် နှိပ်ပါ</div>
                 </div>
               </div>
               <ExternalLink className="w-5 h-5 group-hover:translate-x-1 transition" />
@@ -1185,14 +1195,14 @@ export default function App() {
         </div>
       )}
 
-      {/* Admin Menu Modal (Logout or Add Match) */}
+      {/* Admin Menu Modal (Logout or Add Match & JSON Export) */}
       {showAdminMenu && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="w-full max-w-xs bg-[#0a162e] border border-amber-500/40 rounded-2xl p-6 shadow-2xl space-y-4 text-center">
+          <div className="w-full max-w-md bg-[#0a162e] border border-amber-500/40 rounded-2xl p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-[#a6c7ff20] pb-3">
               <h3 className="text-base font-black text-white flex items-center gap-2">
                 <Settings className="w-5 h-5 text-[#86d9ff]" />
-                <span>Admin Panel</span>
+                <span>Admin Panel & JSON Export</span>
               </h3>
               <button 
                 onClick={() => setShowAdminMenu(false)}
@@ -1202,7 +1212,7 @@ export default function App() {
               </button>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               <button
                 onClick={() => { setShowAdminMenu(false); setEditingMatch(null); setFormHome(''); setFormAway(''); setFormPrediction(''); setShowAdminModal(true); }}
                 className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-xs font-bold text-[#060d1f] shadow flex items-center justify-center gap-2"
@@ -1210,9 +1220,46 @@ export default function App() {
                 <PlusCircle className="w-4 h-4" />
                 <span>+ ပွဲထည့်ရန် (Add Match)</span>
               </button>
+
+              {/* Copy daily-picks.json Section */}
+              <div className="space-y-2 pt-2 border-t border-[#a6c7ff15]">
+                <div className="flex items-center justify-between text-xs font-bold text-[#86d9ff]">
+                  <span>daily-picks.json Preview</span>
+                  <button
+                    onClick={() => {
+                      const payload = {
+                        date: selectedDate,
+                        promoCode: PROMO_CODE,
+                        heading: "ယနေ့ အကြိုက်ဆုံး ၃ ပွဲနှင့် နေ့စဉ် တစ်ရက်သုံးပွဲ",
+                        telegram: "https://t.me/SevenWZ92",
+                        viber: "viber://chat?number=959780817543",
+                        vipPicks: todayMatches
+                      };
+                      navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+                      triggerToast('daily-picks.json copied to clipboard ✓');
+                    }}
+                    className="px-3 py-1.5 rounded-lg bg-[#152540] hover:bg-[#1f355c] text-white flex items-center gap-1.5 transition text-xs font-bold shadow border border-[#a6c7ff30]"
+                  >
+                    <Copy className="w-3.5 h-3.5 text-[#86d9ff]" />
+                    <span>Copy daily-picks.json</span>
+                  </button>
+                </div>
+
+                <pre className="w-full h-36 bg-[#121f38] border border-[#a6c7ff20] rounded-xl p-3 text-[11px] font-mono text-[#acbdd9] overflow-auto select-all">
+                  {JSON.stringify({
+                    date: selectedDate,
+                    promoCode: PROMO_CODE,
+                    heading: "ယနေ့ အကြိုက်ဆုံး ၃ ပွဲနှင့် နေ့စဉ် တစ်ရက်သုံးပွဲ",
+                    telegram: "https://t.me/SevenWZ92",
+                    viber: "viber://chat?number=959780817543",
+                    vipPicks: todayMatches
+                  }, null, 2)}
+                </pre>
+              </div>
+
               <button
                 onClick={handleAdminLogout}
-                className="w-full py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 text-xs font-bold transition flex items-center justify-center gap-2"
+                className="w-full py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 text-xs font-bold transition flex items-center justify-center gap-2 pt-2"
               >
                 <span>Logout (Admin မှထွက်မည်)</span>
               </button>
