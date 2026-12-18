@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #060d1f;
+    color: #eef3ff;
+    font-family: 'Inter', 'Pyidaungsu', 'Padauk', sans-serif;
+  }
+}
+
+/* Custom glassmorphism & gradients */
+.glass-card {
+  background: linear-gradient(145deg, rgba(37, 60, 98, 0.4), rgba(16, 29, 54, 0.7));
+  border: 1px solid rgba(166, 199, 255, 0.15);
+  backdrop-filter: blur(12px);
+}
+
+.glass-card-hover {
+  transition: all 0.3s ease;
+}
+.glass-card-hover:hover {
+  border-color: rgba(134, 217, 255, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -10px rgba(134, 217, 255, 0.2);
+}
+
+/* Custom Scrollbar for horizontal lists */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Blinking / Pulsing Warning Banner Animation */
+@keyframes goldRedPulse {
+  0% { 
+    background-color: rgba(153, 27, 27, 0.95); 
+    border-color: #ffd578; 
+    box-shadow: 0 0 15px rgba(255, 213, 120, 0.4);
+  }
+  50% { 
+    background-color: rgba(120, 11, 11, 0.98); 
+    border-color: #ef4444; 
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.7);
+  }
+  100% { 
+    background-color: rgba(153, 27, 27, 0.95); 
+    border-color: #ffd578; 
+    box-shadow: 0 0 15px rgba(255, 213, 120, 0.4);
+  }
+}
+
+.warning-pulse-banner {
+  animation: goldRedPulse 1.8s infinite ease-in-out;
+}
