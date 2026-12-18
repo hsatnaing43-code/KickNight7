@@ -304,7 +304,7 @@ export default function App() {
               className="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition shadow"
             >
               <PlusCircle className="w-3.5 h-3.5 text-amber-400" />
-              <span>ပွဲထည့်ရန် / Admin</span>
+              <span>+ Admin</span>
             </button>
             <a href="#scores" className="text-xs text-[#acbdd9] hover:text-[#86d9ff] transition">Live Scores</a>
             <a href="#promo" className="text-xs text-[#acbdd9] hover:text-[#86d9ff] transition">Promo Code</a>
@@ -325,10 +325,10 @@ export default function App() {
             <button 
               onClick={() => setShowAdminModal(true)}
               className="bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"
-              title="ပွဲထည့်ရန် / Admin"
+              title="+ Admin"
             >
               <PlusCircle className="w-4 h-4 text-amber-400" />
-              <span>Admin</span>
+              <span>+ Admin</span>
             </button>
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -382,9 +382,9 @@ export default function App() {
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ffd578] uppercase tracking-wider">
                   <Star className="w-4 h-4 fill-[#ffd578]" />
-                  <span>VIP Daily Selections</span>
+                  <span>VIP DAILY SELECTIONS</span>
                 </div>
-                <h2 className="text-xl font-black text-white">ယနေ့ အကြိုက်ဆုံး ၃ ပွဲ နှင့် နေ့စဉ် တစ်ရက်သုံးပွဲ</h2>
+                <h2 className="text-xl font-black text-white">VIP DAILY SELECTIONS - ယနေ့ အကြိုက်ဆုံး ၃ ပွဲနှင့် နေ့စဉ် တစ်ရက်သုံးပွဲ</h2>
               </div>
 
               {/* Date Selector & Admin Button */}
