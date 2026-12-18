@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,6 +35,21 @@ jobs:
           npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets --legacy-peer-deps
           npx cap init KickNight7 com.kicknight7.app --web-dir dist
           npx cap add android
+
+      - name: Setup Persistent Keystore
+        run: |
+          mkdir -p ~/.android
+          if [ -f debug.keystore ]; then
+            cp debug.keystore ~/.android/debug.keystore
+          else
+            keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+            cp debug.keystore ~/.android/debug.keystore
+            git config --global user.email "actions@github.com"
+            git config --global user.name "GitHub Actions"
+            git add debug.keystore
+            git commit -m "Add persistent debug keystore [skip ci]" || true
+            git push || true
+          fi
 
       - name: Generate App Logo & Icons
         run: |
